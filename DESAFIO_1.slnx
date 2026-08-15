@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="DESAFIO_1.BL/DESAFIO_1.BL.csproj" />
+  <Project Path="DESAFIO_1.Common/DESAFIO_1.Common.csproj" />
+  <Project Path="DESAFIO_1.DAL/DESAFIO_1.DAL.csproj" />
+  <Project Path="DESAFIO_1.Entities/DESAFIO_1.Entities.csproj" />
+  <Project Path="DESAFIO_1.Web/DESAFIO_1.Web.csproj" />
+</Solution>

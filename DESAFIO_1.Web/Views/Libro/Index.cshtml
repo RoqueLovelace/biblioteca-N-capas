@@ -1,0 +1,47 @@
+﻿@model IEnumerable<DESAFIO_1.Entities.Dtos.LibroDto>
+
+@{
+    ViewData["Title"] = "Listado de Libros";
+}
+
+<h2>Libros</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nuevo Libro</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Fecha de Publicación</th>
+            <th>Autor</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Titulo</td>
+                    <td>@item.FechaPublicacion.ToString("dd/MM/yyyy")</td>
+                    <td>@item.NombreAutor</td>
+                    <td>@item.NombreCategoria</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.LibroID" class="btn btn-sm btn-warning">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.LibroID" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">No hay libros registrados aún.</td>
+            </tr>
+        }
+    </tbody>
+</table>

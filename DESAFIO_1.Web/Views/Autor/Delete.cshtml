@@ -1,0 +1,28 @@
+﻿@model DESAFIO_1.Entities.Dtos.AutorDto
+
+@{
+    ViewData["Title"] = "Eliminar Autor";
+}
+
+<h2>Eliminar Autor</h2>
+
+<h3>¿Está seguro de que desea eliminar este registro?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">ID</dt>
+        <dd class="col-sm-9">@Model.AutorID</dd>
+
+        <dt class="col-sm-3">Nombre</dt>
+        <dd class="col-sm-9">@Model.Nombre</dd>
+
+        <dt class="col-sm-3">Apellido</dt>
+        <dd class="col-sm-9">@Model.Apellido</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="AutorID" />
+        <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+        <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+    </form>
+</div>

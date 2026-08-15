@@ -1,0 +1,45 @@
+﻿@model IEnumerable<DESAFIO_1.Entities.Dtos.AutorDto>
+
+@{
+    ViewData["Title"] = "Listado de Autores";
+}
+
+<h2>Autores</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nuevo Autor</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.AutorID</td>
+                    <td>@item.Nombre</td>
+                    <td>@item.Apellido</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.AutorID" class="btn btn-sm btn-warning">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.AutorID" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">No hay autores registrados aún.</td>
+            </tr>
+        }
+    </tbody>
+</table>

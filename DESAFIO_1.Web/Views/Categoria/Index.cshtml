@@ -1,0 +1,43 @@
+﻿@model IEnumerable<DESAFIO_1.Entities.Dtos.CategoriaDto>
+
+@{
+    ViewData["Title"] = "Listado de Categorías";
+}
+
+<h2>Categorías</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nueva Categoría</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.CategoriaID</td>
+                    <td>@item.Nombre</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.CategoriaID" class="btn btn-sm btn-warning">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.CategoriaID" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3" class="text-center text-muted">No hay categorías registradas aún.</td>
+            </tr>
+        }
+    </tbody>
+</table>
